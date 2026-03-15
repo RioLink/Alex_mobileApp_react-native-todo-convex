@@ -1,0 +1,89 @@
+import { createSettingsStyles } from "@/assets/styles/settings.styles";
+import useTheme from "@/hooks/useTheme";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { Text, View } from "react-native";
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
+
+const ProgressStats = () => {
+  const { colors } = useTheme();
+  const todos = useQuery(api.notes.get) ?? [];
+
+  const totalTodos = todos.length;
+  const completedTodos = todos.filter((todo) => todo.isCompleted).length;
+  const activeTodos = todos.filter((todo) => !todo.isCompleted).length;
+
+  const settingsStyles = createSettingsStyles(colors);
+
+  return (
+    <LinearGradient
+      colors={colors.gradients.surface}
+      style={settingsStyles.section}
+    >
+      <Text style={settingsStyles.sectionTitle}>Progress Stats</Text>
+
+      <View style={settingsStyles.statsContainer}>
+        {/* TOTAL TODOS */}
+        <LinearGradient
+          colors={colors.gradients.background}
+          style={[settingsStyles.statCard, { borderLeftColor: colors.primary }]}
+        >
+          <View style={settingsStyles.statIconContainer}>
+            <LinearGradient
+              colors={colors.gradients.primary}
+              style={settingsStyles.statIcon}
+            >
+              <Ionicons name="list" size={20} color="#fff" />
+            </LinearGradient>
+          </View>
+
+          <View>
+            <Text style={settingsStyles.statNumber}>{totalTodos}</Text>
+          </View>
+        </LinearGradient>
+
+        {/* COMPLETED TODOS */}
+        <LinearGradient
+          colors={colors.gradients.background}
+          style={[settingsStyles.statCard, { borderLeftColor: colors.success }]}
+        >
+          <View style={settingsStyles.statIconContainer}>
+            <LinearGradient
+              colors={colors.gradients.success}
+              style={settingsStyles.statIcon}
+            >
+              <Ionicons name="checkmark-circle" size={20} color="#fff" />
+            </LinearGradient>
+          </View>
+
+          <View>
+            <Text style={settingsStyles.statNumber}>{completedTodos}</Text>
+          </View>
+        </LinearGradient>
+
+        {/* ACTIVE TODOS */}
+
+        <LinearGradient
+          colors={colors.gradients.background}
+          style={[settingsStyles.statCard, { borderLeftColor: colors.warning }]}
+        >
+          <View style={settingsStyles.statIconContainer}>
+            <LinearGradient
+              colors={colors.gradients.warning}
+              style={settingsStyles.statIcon}
+            >
+              <Ionicons name="time" size={20} color="#fff" />
+            </LinearGradient>
+          </View>
+
+          <View>
+            <Text style={settingsStyles.statNumber}>{activeTodos}</Text>
+          </View>
+        </LinearGradient>
+      </View>
+    </LinearGradient>
+  );
+};
+
+export default ProgressStats;
